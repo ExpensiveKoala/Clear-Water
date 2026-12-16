@@ -1,7 +1,7 @@
 package koala.clearwater;
 
 import com.teamresourceful.resourcefulconfig.api.annotations.*;
-import com.mojang.blaze3d.shaders.FogShape;
+import koala.clearwater.FogShape;
 import com.teamresourceful.resourcefulconfig.api.types.options.EntryType;
 
 @Config(value = "clearwater",

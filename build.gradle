@@ -1,6 +1,39 @@
 plugins {
-    // see https://fabricmc.net/develop/ for new versions
-    id 'fabric-loom' version '1.10-SNAPSHOT' apply false
-    // see https://projects.neoforged.net/neoforged/moddevgradle for new versions
-    id 'net.neoforged.moddev' version '1.0.23' apply false
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
+repositories { maven { url = 'https://api.modrinth.com/maven' } }
+base { archivesName = 'clearwater-fabric-26.4' }
+sourceSets.main {
+    java.srcDirs = ['common/src/main/java', 'fabric/src/main/java']
+    resources.srcDirs = ['common/src/main/resources', 'fabric/src/main/resources']
+    resources.exclude 'pack.mcmeta'
+}
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'clearwater-test'
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+    }
+}
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    // Pin the Fabric release of Resourceful Config 7.0.0.
+    implementation 'maven.modrinth:resourceful-config:wgWQV1e7'
+    compileOnly 'maven.modrinth:modmenu:22.0.0-rc.1'
+    localRuntime 'maven.modrinth:modmenu:22.0.0-rc.1'
+}
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand version: project.version }
+}
+tasks.withType(JavaCompile).configureEach { options.release = 25 }
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+jar { from('LICENSE') }

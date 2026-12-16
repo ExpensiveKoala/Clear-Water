@@ -1,6 +1,6 @@
 package koala.clearwater.fabric;
 
-import com.mojang.blaze3d.shaders.FogShape;
+import koala.clearwater.FogShape;
 
 public class FogParams {
     private float farPlaneDistance;

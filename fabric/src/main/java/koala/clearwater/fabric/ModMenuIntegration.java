@@ -16,7 +16,7 @@ public class ModMenuIntegration implements ModMenuApi {
     public ConfigScreenFactory<?> getModConfigScreenFactory() {
             return screen -> {
                 ResourcefulConfig config = ClearWater.CONFIGURATOR.getConfig(ClearWaterConfig.class);
-                return config == null ? null : new ConfigScreen(null, config);
+                return config == null ? null : new ConfigScreen(screen, config);
             };
     }
 }
