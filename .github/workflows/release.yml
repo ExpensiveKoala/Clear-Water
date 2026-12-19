@@ -24,6 +24,26 @@ jobs:
           path: "./gradle.properties"
           properties: "version minecraft_version"
 
+      - name: Publish NeoForge
+        id: publish_neoforge
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: ${{ secrets.MODRINTH_PROJECT }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          curseforge-id: ${{ secrets.CURSE_PROJECT }}
+          curseforge-token: ${{ secrets.CURSE_TOKEN }}
+
+          files: ./neoforge/build/libs/!(*-@(dev|sources|javadoc)).jar
+          name: "[NeoForge] Clear Water ${{ steps.properties.outputs.version }}"
+          version: ${{ steps.properties.outputs.version }}
+          version-type: release
+          changelog-file: changelog.md
+          loaders: neoforge
+          game-versions: ${{ steps.properties.outputs.minecraft_version }}
+
+          dependencies: |
+            resourceful-config(required){modrinth:M1953qlQ}{curseforge:714059}
+
       - name: Publish Fabric
         id: publish_fabric
         uses: Kir-Antipov/mc-publish@v3.3
@@ -33,7 +53,7 @@ jobs:
           curseforge-id: ${{ secrets.CURSE_PROJECT }}
           curseforge-token: ${{ secrets.CURSE_TOKEN }}
 
-          files: ./build/libs/!(*-@(dev|sources|javadoc)).jar
+          files: ./fabric/build/libs/!(*-@(dev|sources|javadoc)).jar
           name: "[Fabric] Clear Water ${{ steps.properties.outputs.version }}"
           version: ${{ steps.properties.outputs.version }}
           version-type: release

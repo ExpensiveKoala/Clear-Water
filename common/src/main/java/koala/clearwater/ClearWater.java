@@ -1,7 +1,9 @@
 package koala.clearwater;
 
+import com.teamresourceful.resourcefulconfig.api.client.ResourcefulConfigScreen;
 import com.teamresourceful.resourcefulconfig.api.loader.Configurator;
 import net.minecraft.client.Camera;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.fog.FogData;
 import net.minecraft.world.effect.MobEffects;
@@ -19,6 +21,10 @@ public class ClearWater {
 
     public static void init() {
         CONFIGURATOR.register(ClearWaterConfig.class);
+    }
+
+    public static Screen configScreen(Screen parent) {
+        return ResourcefulConfigScreen.make(CONFIGURATOR, ClearWaterConfig.class).withParent(parent).build();
     }
 
     public static void handleFog(Camera camera, FogData fog) {
