@@ -1,3 +1,7 @@
+## 26.4 - 3.2.0+26.4
+- Update Fabric and NeoForge to Minecraft 26.4 and Resourceful Config 7.0.0.
+- Respect the closer water fog setting in swamps.
+
 ## 1.21.5 - 3.2.0
 - Update to 1.21.5
 

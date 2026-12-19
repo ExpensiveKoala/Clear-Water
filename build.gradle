@@ -1,6 +1,27 @@
 plugins {
-    // see https://fabricmc.net/develop/ for new versions
-    id 'fabric-loom' version '1.10-SNAPSHOT' apply false
-    // see https://projects.neoforged.net/neoforged/moddevgradle for new versions
-    id 'net.neoforged.moddev' version '1.0.23' apply false
+    id 'base'
 }
+
+subprojects {
+    apply plugin: 'java'
+
+    repositories {
+        maven {
+            url = 'https://api.modrinth.com/maven'
+            content { includeGroup 'maven.modrinth' }
+        }
+    }
+    base { archivesName = "clearwater-${project.name}-${minecraft_version}" }
+    sourceSets.main {
+        java.srcDir rootProject.file('common/src/main/java')
+        resources.srcDir rootProject.file('common/src/main/resources')
+        resources.exclude 'pack.mcmeta'
+    }
+    java {
+        toolchain.languageVersion = JavaLanguageVersion.of(25)
+        withSourcesJar()
+    }
+    jar { from(rootProject.file('LICENSE')) }
+}
+
+tasks.named('build') { dependsOn ':fabric:build', ':neoforge:build' }

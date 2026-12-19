@@ -1,44 +1,24 @@
 plugins {
-    id 'multiloader-loader'
-    id 'net.neoforged.moddev'
+    id 'net.neoforged.moddev' version '2.0.151'
 }
 
 neoForge {
     version = neoforge_version
-    // Automatically enable neoforge AccessTransformers if the file exists
-    def at = project(':common').file('src/main/resources/META-INF/accesstransformer.cfg')
-    if (at.exists()) {
-        accessTransformers.add(at.absolutePath)
-    }
-    parchment {
-        minecraftVersion = parchment_minecraft
-        mappingsVersion = parchment_version
-    }
     runs {
-        configureEach {
-            systemProperty('neoforge.enabledGameTestNamespaces', mod_id)
-            ideName = "NeoForge ${it.name.capitalize()} (${project.path})" // Unify the run config names with fabric
-        }
-        client {
-            client()
-        }
-        clientData {
-            clientData()
-        }
-        server {
-            server()
-        }
+        client { client() }
     }
     mods {
-        "${mod_id}" {
-            sourceSet sourceSets.main
-        }
+        clearwater { sourceSet sourceSets.main }
     }
 }
 
 dependencies {
-    implementation("com.teamresourceful.resourcefulconfig:resourcefulconfig-neoforge-${minecraft_version}:${resourceful_config_version}")
+    // Resourceful Config 7.0.0 has a separate artifact for each loader.
+    implementation 'maven.modrinth:resourceful-config:WhQAdsyj'
 }
 
-sourceSets.main.resources { srcDir 'src/generated/resources' }
-
+processResources {
+    def props = [version: project.version, neoforge_version: neoforge_version]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+}
